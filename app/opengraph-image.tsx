@@ -21,7 +21,7 @@ export default async function OpenGraphImage() {
           backgroundImage: "radial-gradient(circle at 25px 25px, #18181b 2%, transparent 0%), radial-gradient(circle at 75px 75px, #18181b 2%, transparent 0%)",
           backgroundSize: "100px 100px",
           padding: "70px 80px",
-          fontFamily: "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
+          fontFamily: "Arial, Helvetica, sans-serif",
           color: "#ffffff",
           border: "1px solid #27272a",
         }}

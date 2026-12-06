@@ -1,22 +1,9 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "./components/ThemeProvider";
 import { HeaderControls } from "./components/HeaderControls";
 import { LanguageProvider } from "./context/LanguageContext";
 import { translations } from "./i18n/translations";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-  display: "swap",
-});
 
 const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://nathenaeltamirat.dev";
 
@@ -189,6 +176,7 @@ const structuredDataGraph = {
           "https://github.com/NathenaelTamirat",
           "https://www.linkedin.com/in/nathenael-tamirat/",
           "https://x.com/Nathenaeltamira",
+          "https://www.reddit.com/user/nathenaeltamirat/",
           "https://t.me/nathenaeltamirat",
           "https://www.tiktok.com/@nathenaeltamirat",
           "https://www.instagram.com/nathenaeltamirat",
@@ -308,13 +296,14 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
+        <meta name="google-site-verification" content="rB6BU0_vUxyflGxBNZiPLoCBpwTmbJ9q0-K0r8Jvz40" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredDataGraph) }}
         />
       </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} font-sans antialiased bg-white text-zinc-900 selection:bg-emerald-500/30 selection:text-emerald-800 dark:bg-black dark:text-white dark:selection:text-emerald-200 min-h-screen`}
+        className="font-sans antialiased bg-white text-zinc-900 selection:bg-emerald-500/30 selection:text-emerald-800 dark:bg-black dark:text-white dark:selection:text-emerald-200 min-h-screen"
       >
         {/* Rule 80: Skip to Content Link for Accessibility (WAI-ARIA Pattern) */}
         <a

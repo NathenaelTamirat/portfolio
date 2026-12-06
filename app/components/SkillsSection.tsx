@@ -45,7 +45,7 @@ function SqlLogo({ className = "w-4 h-4" }: { className?: string }) {
       <path d="M4 5v5c0 1.38 3.58 2.5 8 2.5s8-1.12 8-2.5V5" stroke="#00758F" strokeWidth="1.6" fill="none" />
       <path d="M4 10v5c0 1.38 3.58 2.5 8 2.5s8-1.12 8-2.5v-5" stroke="#00758F" strokeWidth="1.6" fill="none" />
       <rect x="7" y="14.5" width="10" height="4.5" rx="1" fill="#00758F" />
-      <text x="12" y="17.8" textAnchor="middle" fill="#FFFFFF" fontSize="2.9" fontWeight="bold" fontFamily="monospace">SQL</text>
+      <text x="12" y="17.8" textAnchor="middle" fill="#FFFFFF" fontSize="2.9" fontWeight="bold" fontFamily="Arial, Helvetica, sans-serif">SQL</text>
     </svg>
   );
 }

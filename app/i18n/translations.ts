@@ -130,6 +130,13 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
           description: "Contributing to software engineering solutions and developing production web applications, collaborating across agile teams to implement robust digital solutions.",
         },
         {
+          role: "Teaching Assistant",
+          company: "Object-Oriented Programming (OOP) Lab",
+          locationOrType: "Lab Instruction · On-site",
+          duration: "Mar 2026 — Jul 2026 · 5 mos",
+          description: "Taught Object-Oriented Programming (OOP) laboratory sessions, guiding students through core OOP concepts, hands-on coding exercises, debugging, and practical problem-solving.",
+        },
+        {
           role: "Technical Lead",
           company: "GDG on Campus - BITS College",
           locationOrType: "Addis Ababa, Ethiopia · On-site",
@@ -323,6 +330,13 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
           locationOrType: "实习 · 埃塞俄比亚 亚的斯亚贝巴 · 混合办公",
           duration: "2026年7月 — 至今 · 4 个月",
           description: "参与核心软件工程方案设计，研发高可用生产级 Web 应用，与敏捷团队紧密协作交付稳健可靠的数字化解决方案。",
+        },
+        {
+          role: "助教 (Teaching Assistant)",
+          company: "面向对象编程 (OOP) 实验课",
+          locationOrType: "实验教学 · 线下",
+          duration: "2026年3月 — 2026年7月 · 5 个月",
+          description: "担任面向对象编程（OOP）实验课助教，指导学生掌握核心面向对象概念、开展编程实操练习、代码调试与实际问题求解。",
         },
         {
           role: "技术主管 (Technical Lead)",
@@ -520,6 +534,13 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
           description: "सॉफ्टवेयर इंजीनियरिंग समाधानों में योगदान देना और मजबूत डिजिटल समाधानों को लागू करने के लिए चुस्त टीमों के साथ सहयोग करते हुए उत्पादन वेब एप्लिकेशन विकसित करना।",
         },
         {
+          role: "शिक्षण सहायक (Teaching Assistant)",
+          company: "ऑब्जेक्ट-ओरिएंटेड प्रोग्रामिंग (OOP) लैब",
+          locationOrType: "लैब शिक्षण · ऑन-साइट",
+          duration: "मार्च 2026 — जुलाई 2026 · 5 माह",
+          description: "ऑब्जेक्ट-ओरिएंटेड प्रोग्रामिंग (OOP) प्रयोगशाला सत्रों का शिक्षण किया, तथा विद्यार्थियों को मुख्य OOP सिद्धांतों, व्यावहारिक कोडिंग अभ्यास और डिबगिंग में मार्गदर्शन प्रदान किया।",
+        },
+        {
           role: "तकनीकी प्रमुख (Technical Lead)",
           company: "GDG on Campus - BITS College",
           locationOrType: "अदीस अबाबा, इथियोपिया · ऑन-साइट",
@@ -713,6 +734,13 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
           locationOrType: "Pasantía · Adís Abeba, Etiopía · Híbrido",
           duration: "Jul 2026 — Presente · 4 meses",
           description: "Contribución al desarrollo de soluciones de ingeniería de software y aplicaciones web para producción, colaborando en equipos ágiles para implementar productos digitales de alto rendimiento.",
+        },
+        {
+          role: "Asistente de Docencia (Teaching Assistant)",
+          company: "Laboratorio de Programación Orientada a Objetos (OOP)",
+          locationOrType: "Instrucción de laboratorio · Presencial",
+          duration: "Mar 2026 — Jul 2026 · 5 meses",
+          description: "Impartí sesiones prácticas de laboratorio de Programación Orientada a Objetos (OOP), guiando a los estudiantes en los principios fundamentales de OOP, ejercicios prácticos, depuración y resolución de problemas.",
         },
         {
           role: "Director Técnico (Technical Lead)",
@@ -910,6 +938,13 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
           description: "Mitarbeit an Software-Engineering-Lösungen und Entwicklung produktionsreifer Webanwendungen in agilen Teams.",
         },
         {
+          role: "Teaching Assistant",
+          company: "Labor für Objektorientierte Programmierung (OOP)",
+          locationOrType: "Laborunterricht · Vor Ort",
+          duration: "Mär 2026 — Jul 2026 · 5 Monate",
+          description: "Leitung von Laborsitzungen für objektorientierte Programmierung (OOP) sowie Unterstützung der Studierenden bei zentralen OOP-Konzepten, praktischen Programmierübungen und Fehlersuche.",
+        },
+        {
           role: "Technical Lead",
           company: "GDG on Campus - BITS College",
           locationOrType: "Addis Abeba, Äthiopien · Vor Ort",
@@ -1103,6 +1138,13 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
           locationOrType: "Stage · Addis-Abeba, Éthiopie · Hybride",
           duration: "Juil 2026 — Présent · 4 mois",
           description: "Contribution au développement d'applications web de production et collaboration au sein d'équipes agiles pour implémenter des solutions numériques robustes.",
+        },
+        {
+          role: "Assistant d'Enseignement (Teaching Assistant)",
+          company: "Laboratoire de Programmation Orientée Objet (OOP)",
+          locationOrType: "Encadrement de laboratoire · Sur site",
+          duration: "Mars 2026 — Juil 2026 · 5 mois",
+          description: "Animation de séances de laboratoire de programmation orientée objet (OOP), accompagnant les étudiants dans les principes fondamentaux de l'OOP, les exercices pratiques et le débogage.",
         },
         {
           role: "Responsable Technique (Technical Lead)",
@@ -1300,6 +1342,13 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
           description: "アジャイル開発チームにおいて商用Webアプリケーションの開発とソフトウェア設計に貢献し、堅牢なデジタルソリューションの実装を担当。",
         },
         {
+          role: "ティーチングアシスタント (Teaching Assistant)",
+          company: "オブジェクト指向プログラミング (OOP) 演習",
+          locationOrType: "ラボ指導 · オンサイト",
+          duration: "2026年3月 — 2026年7月 · 5ヶ月",
+          description: "オブジェクト指向プログラミング（OOP）の実習授業を担当し、OOPの基本概念、実践的なコーディング演習、デバッグ、問題解決を指導しました。",
+        },
+        {
           role: "テクニカルリード",
           company: "GDG on Campus - BITS College",
           locationOrType: "エチオピア アディスアベバ · オンサイト",
@@ -1493,6 +1542,13 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
           locationOrType: "Стажировка · Аддис-Абеба, Эфиопия · Гибрид",
           duration: "Июл 2026 — Настоящее время · 4 мес",
           description: "Участие в проектировании программных решений и создании масштабируемых веб-приложений, работа в agile-командах над реализацией цифровых продуктов.",
+        },
+        {
+          role: "Ассистент преподавателя (Teaching Assistant)",
+          company: "Лаборатория объектно-ориентированного программирования (OOP)",
+          locationOrType: "Лабораторные занятия · Очно",
+          duration: "Мар 2026 — Июл 2026 · 5 мес",
+          description: "Проведение лабораторных занятий по объектно-ориентированному программированию (OOP), помощь студентам в освоении ключевых концепций ООП, практическом кодировании и отладке.",
         },
         {
           role: "Технический руководитель (Technical Lead)",
@@ -1690,6 +1746,13 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
           description: "Contribuição no desenvolvimento de aplicações web de produção e soluções de engenharia de software, colaborando em equipes ágeis.",
         },
         {
+          role: "Assistente de Ensino (Teaching Assistant)",
+          company: "Laboratório de Programação Orientada a Objetos (OOP)",
+          locationOrType: "Instrução de laboratório · Presencial",
+          duration: "Mar 2026 — Jul 2026 · 5 meses",
+          description: "Ministrei aulas práticas de laboratório de Programação Orientada a Objetos (OOP), orientando estudantes nos princípios fundamentais de OOP, exercícios práticos e depuração.",
+        },
+        {
           role: "Líder Técnico (Technical Lead)",
           company: "GDG on Campus - BITS College",
           locationOrType: "Adis Abeba, Etiópia · Presencial",
@@ -1885,6 +1948,13 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
           description: "애자일 개발 팀과 협업하여 엔터프라이즈급 프로덕션 웹 애플리케이션을 구축하고 안정적인 디지털 소프트웨어 솔루션을 구현했습니다.",
         },
         {
+          role: "교육 조교 (Teaching Assistant)",
+          company: "객체지향 프로그래밍 (OOP) 실습실",
+          locationOrType: "실습 지도 · 온사이트",
+          duration: "2026년 3월 — 2026년 7월 · 5개월",
+          description: "객체지향 프로그래밍(OOP) 실습 수업을 진행하며 학생들에게 핵심 OOP 개념, 실습 코딩, 디버깅 및 문제 해결 방법을 지도했습니다.",
+        },
+        {
           role: "테크니컬 리드 (Technical Lead)",
           company: "GDG on Campus - BITS College",
           locationOrType: "에티오피아 아디스아바바 · 온사이트",
@@ -2078,6 +2148,13 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
           locationOrType: "ልምምድ · አዲስ አበባ፣ ኢትዮጵያ · ድብልቅ",
           duration: "ሐምሌ 2026 — አሁን · 4 ወራት",
           description: "በተግባራዊ የሶፍትዌር ምህንድስና መፍትሄዎች ላይ በመሳተፍ፣ ዘመናዊ የድር መተግበሪያዎችን በማዘጋጀት እና በአጃይል ቡድኖች ውስጥ በመተባበር አስተማማኝ ዲጂታል መፍትሄዎችን መገንባት።",
+        },
+        {
+          role: "ረዳት መምህር (Teaching Assistant)",
+          company: "የኦብጀክት-ኦሪየንትድ ፕሮግራሚንግ (OOP) ላብራቶሪ",
+          locationOrType: "የላብራቶሪ ማስተማር · በቦታው",
+          duration: "መጋቢት 2026 — ሐምሌ 2026 · 5 ወራት",
+          description: "የኦብጀክት-ኦሪየንትድ ፕሮግራሚንግ (OOP) የላብራቶሪ ክፍለ ጊዜዎችን በማስተማር፣ ተማሪዎችን በዋና የOOP መርሆዎች፣ በተግባራዊ ኮዲንግ እና በችግር አፈታት ላይ መምራት።",
         },
         {
           role: "ቴክኒካል መሪ (Technical Lead)",
