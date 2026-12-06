@@ -179,7 +179,6 @@ export default function Home() {
                 alt="Nathenael Tamirat — Software Engineer" 
                 fill
                 priority
-                fetchPriority="high"
                 sizes="(max-width: 640px) 280px, (max-width: 1024px) 320px, 280px"
                 className="object-cover transition-transform duration-500 hover:scale-105"
               />
@@ -363,7 +362,7 @@ export default function Home() {
       </section>
 
       {/* Production Footer */}
-      <footer className="mt-20 pt-8 border-t border-dashed border-zinc-200 dark:border-zinc-800/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-600 dark:text-zinc-400">
+      <footer className="mt-20 pt-8 border-t border-dashed border-zinc-200 dark:border-zinc-800/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500 dark:text-zinc-500">
         <p className="font-mono tabular-nums">
           &copy; {new Date().getFullYear()} <span translate="no">Nathenael Tamirat</span>. {t.footer.rights}
         </p>
@@ -384,7 +383,7 @@ function SocialLink({ href, icon, label }: { href: string; icon: React.ReactNode
       target="_blank" 
       rel="noopener noreferrer" 
       aria-label={label}
-      className="p-2 min-h-[44px] min-w-[44px] flex items-center justify-center rounded text-zinc-600 dark:text-zinc-400 transition-[transform,color] duration-200 hover:scale-110 hover:-translate-y-0.5 hover:text-emerald-600 dark:hover:text-emerald-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-black cursor-pointer"
+      className="p-2 min-h-[44px] min-w-[44px] flex items-center justify-center rounded text-zinc-500 dark:text-zinc-400 transition-[transform,color] duration-200 hover:scale-110 hover:-translate-y-0.5 hover:text-emerald-500 dark:hover:text-emerald-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-black cursor-pointer"
     >
       {icon}
     </Link>
@@ -561,7 +560,7 @@ function TimelineItem({
                 </h3>
                 <p translate="no" className="text-xs sm:text-sm font-medium text-zinc-600 dark:text-zinc-400">{company}</p>
                 {locationOrType && (
-                  <span className="text-[11px] sm:text-xs text-zinc-600 dark:text-zinc-400">{locationOrType}</span>
+                  <span className="text-[11px] sm:text-xs text-zinc-500 dark:text-zinc-500">{locationOrType}</span>
                 )}
                 <span className="mt-1 w-fit rounded-full bg-zinc-200 dark:bg-zinc-900 px-2.5 sm:px-3 py-0.5 sm:py-1 text-[11px] sm:text-xs text-zinc-700 dark:text-zinc-300 border border-zinc-300 dark:border-zinc-800 whitespace-nowrap font-mono tabular-nums">
                   {duration}
