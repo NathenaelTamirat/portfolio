@@ -3,31 +3,93 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme {
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
 @layer base {
   :root {
     color-scheme: light;
-    --background: #ffffff;
-    --foreground: #000000;
-    --muted: #f4f4f5;
-    --muted-foreground: #71717a;
+
+    /* Layer 1 & 2: Semantic surface, ink, border, and accent tokens (Light) */
+    --surface-canvas: #fafaf9;
+    --surface-elevated: #ffffff;
+    --surface-subtle: #f3f3f0;
+    --surface-glass: rgba(250, 250, 249, 0.86);
+
+    --text-primary: #18181b;
+    --text-secondary: #3f3f46;
+    --text-muted: #52525b;
+
+    --border-subtle: rgba(24, 24, 27, 0.1);
+    --border-strong: rgba(24, 24, 27, 0.22);
+
+    --accent-primary: #047857;
+    --accent-primary-hover: #065f46;
+    --accent-on-primary: #ffffff;
+    --accent-ink: #047857;
+    --accent-surface: rgba(4, 120, 87, 0.08);
+    --accent-border: rgba(4, 120, 87, 0.26);
+
+    --focus-ring: #047857;
+
+    /* Layer 2: Strict elevation z-index scale (DS3) */
+    --z-base: 0;
+    --z-sticky: 30;
+    --z-dropdown: 40;
+    --z-popover: 50;
+    --z-modal: 60;
+    --z-toast: 70;
+
+    /* Radii & Motion tokens */
+    --radius-card: 0.75rem;
+    --radius-inner: 0.5rem;
+    --duration-fast: 150ms;
+    --duration-base: 220ms;
+
+    /* Legacy aliases preserved for compatibility */
+    --background: var(--surface-canvas);
+    --foreground: var(--text-primary);
+    --muted: var(--surface-subtle);
+    --muted-foreground: var(--text-muted);
   }
+
   .dark {
     color-scheme: dark;
-    --background: #000000;
-    --foreground: #ffffff;
-    --muted: #171717;
-    --muted-foreground: #a3a3a3;
+
+    --surface-canvas: #090a0c;
+    --surface-elevated: #111317;
+    --surface-subtle: #181b21;
+    --surface-glass: rgba(9, 10, 12, 0.84);
+
+    --text-primary: #f4f4f5;
+    --text-secondary: #d4d4d8;
+    --text-muted: #a1a1aa;
+
+    --border-subtle: rgba(255, 255, 255, 0.1);
+    --border-strong: rgba(255, 255, 255, 0.22);
+
+    --accent-primary: #34d399;
+    --accent-primary-hover: #6ee7b7;
+    --accent-on-primary: #090a0c;
+    --accent-ink: #34d399;
+    --accent-surface: rgba(52, 211, 153, 0.1);
+    --accent-border: rgba(52, 211, 153, 0.28);
+
+    --focus-ring: #34d399;
+
+    --background: var(--surface-canvas);
+    --foreground: var(--text-primary);
+    --muted: var(--surface-subtle);
+    --muted-foreground: var(--text-muted);
   }
 
   html {
     scroll-behavior: smooth;
+    text-size-adjust: 100%;
   }
 
-  /* Rule 38: Honor prefers-reduced-motion across animations and scroll behavior */
+  /* Honor prefers-reduced-motion across animations and scroll behavior (I11, A18) */
   @media (prefers-reduced-motion: reduce) {
     html {
       scroll-behavior: auto;
@@ -42,14 +104,14 @@
     }
   }
 
-  /* Rule 26: Suppress desktop rubber-banding while preserving mobile pull-to-refresh */
+  /* Suppress desktop rubber-banding while preserving mobile pull-to-refresh */
   @media (pointer: fine) {
     html {
       overscroll-behavior: none;
     }
   }
 
-  /* Rule 21 & 22: Optimize touch interactions and prevent tap zoom latency */
+  /* Optimize touch interactions and prevent double-tap zoom latency */
   button,
   a,
   input,
@@ -62,17 +124,39 @@
     -webkit-tap-highlight-color: transparent;
   }
 
-  /* Rule 48: Cross-browser SVG transforms */
+  /* Cross-browser SVG transforms */
   svg g {
     transform-box: fill-box;
     transform-origin: center;
   }
+
+  /* Typographic balance & wrapping craft (AD7) */
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* Forced-colors accessibility mode preservation (A21) */
+  @media (forced-colors: active) {
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid Highlight !important;
+      outline-offset: 2px;
+    }
+  }
 }
 
 body {
-  background-color: var(--background);
-  color: var(--foreground);
+  background-color: var(--surface-canvas);
+  color: var(--text-primary);
   font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.6;
 }
 
 /* Hide scrollbar for clean horizontal/vertical tracks where specified */
@@ -82,4 +166,16 @@ body {
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+
+/* Clean print stylesheet (PU5) */
+@media print {
+  header[role="banner"],
+  nav[aria-label="Primary navigation"] {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
 }

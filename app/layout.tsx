@@ -26,8 +26,8 @@ export const viewport: Viewport = {
   initialScale: 1,
   viewportFit: "cover",
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#000000" },
+    { media: "(prefers-color-scheme: light)", color: "#fafaf9" },
+    { media: "(prefers-color-scheme: dark)", color: "#090a0c" },
   ],
 };
 
@@ -314,12 +314,12 @@ export default function RootLayout({
         />
       </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} font-sans antialiased bg-white text-zinc-900 selection:bg-emerald-500/30 selection:text-emerald-800 dark:bg-black dark:text-white dark:selection:text-emerald-200 min-h-screen`}
+        className={`${geistSans.variable} ${geistMono.variable} font-sans antialiased bg-[var(--surface-canvas)] text-[var(--text-primary)] selection:bg-emerald-500/25 selection:text-emerald-900 dark:selection:text-emerald-100 min-h-dvh`}
       >
-        {/* Rule 80: Skip to Content Link for Accessibility (WAI-ARIA Pattern) */}
+        {/* Skip to Content Link for Accessibility (WAI-ARIA Pattern, N12) */}
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 z-50 rounded bg-emerald-500 px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-black shadow-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 focus:ring-offset-white dark:focus:ring-offset-black"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:start-4 z-[var(--z-toast)] rounded-lg bg-[var(--accent-primary)] px-4 py-2.5 text-xs font-semibold tracking-wide text-[var(--accent-on-primary)] shadow-lg focus:outline-none focus:ring-2 focus:ring-[var(--focus-ring)] focus:ring-offset-2 focus:ring-offset-[var(--surface-canvas)]"
         >
           Skip to Content
         </a>
