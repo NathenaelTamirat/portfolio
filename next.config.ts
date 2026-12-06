@@ -2,19 +2,14 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  experimental: {
+    inlineCss: true,
+  },
   images: {
     formats: ["image/avif", "image/webp"],
+    deviceSizes: [640, 750, 828, 1080, 1200],
+    imageSizes: [16, 32, 48, 64, 96, 128, 256, 320, 384, 512],
     dangerouslyAllowSVG: true,
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "www.bitscollege.edu.et",
-      },
-      {
-        protocol: "https",
-        hostname: "upload.wikimedia.org",
-      },
-    ],
   },
   headers: async () => [
     {
@@ -43,11 +38,20 @@ const nextConfig: NextConfig = {
       ],
     },
     {
-      source: "/(Nathenael.jpeg|logo.png|logo.jpeg|events/.*|certificates/.*)",
+      source: "/(Nathenael.jpeg|logo.png|logo.jpeg|companies/.*|events/.*|certificates/.*)",
       headers: [
         {
           key: "Cache-Control",
           value: "public, max-age=31536000, immutable",
+        },
+      ],
+    },
+    {
+      source: "/manifest.webmanifest",
+      headers: [
+        {
+          key: "Cache-Control",
+          value: "public, max-age=86400, stale-while-revalidate=604800",
         },
       ],
     },

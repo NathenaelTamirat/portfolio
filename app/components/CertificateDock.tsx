@@ -167,7 +167,7 @@ function CertificateCard({
           src={cert.preview}
           alt={`${cert.title} — Verified Credential by ${cert.subtitle}`}
           fill
-          sizes="(max-width: 640px) 100vw, 50vw"
+          sizes="(max-width: 640px) calc(100vw - 32px), 420px"
           className="object-contain p-2"
         />
       </div>
