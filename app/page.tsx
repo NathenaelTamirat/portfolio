@@ -76,7 +76,7 @@ const experienceMetadata = [
     proofLink: undefined,
     skills: ["Object-Oriented Programming (OOP)", "Lab Instruction", "Mentoring", "Debugging"],
     position: "left" as const,
-    logoUrl: "https://www.bitscollege.edu.et/images/logo.png",
+    logoUrl: "/companies/bits-college.png",
     logoAlt: "BITS College logo",
     logoFallback: "OOP",
   },
@@ -84,7 +84,7 @@ const experienceMetadata = [
     proofLink: "https://www.linkedin.com/posts/nathenael-tamirat_gdg-gdgoncampus-googledevelopers-ugcPost-7505414483541106688-GhwG/?utm_source=share&utm_medium=member_desktop&rcm=ACoAAFVXqtsBafaRDuqsVWPcb1btlhJG2zERAgk",
     skills: ["Team Leadership", "Software Development", "Community Building"],
     position: "right" as const,
-    logoUrl: "https://upload.wikimedia.org/wikipedia/commons/3/3a/GDevs.svg",
+    logoUrl: "/companies/gdg.svg",
     logoAlt: "Google Developer Groups logo",
     logoFallback: "GDG",
   },
@@ -179,7 +179,7 @@ export default function Home() {
                 alt="Nathenael Tamirat — Software Engineer" 
                 fill
                 priority
-                sizes="(max-width: 1024px) 320px, 35vw"
+                sizes="(max-width: 640px) 280px, (max-width: 1024px) 320px, 280px"
                 className="object-cover transition-transform duration-500 hover:scale-105"
               />
             </div>
@@ -252,22 +252,22 @@ export default function Home() {
       </section>
 
       {/* Events Prepared & Community Leadership Section */}
-      <section aria-labelledby="events-heading" className="pt-16">
+      <section aria-labelledby="events-heading" className="pt-16 pb-4">
         <h2 
           id="events-heading"
           className="w-fit rounded-none px-4 py-2 text-xl font-semibold bg-transparent border border-zinc-200 dark:border-zinc-800 text-zinc-900 dark:text-white shadow-sm mb-4 scroll-mt-24"
         >
           {t.events.sectionTitle}
         </h2>
-        <p className="mb-8 text-sm text-zinc-600 dark:text-zinc-400">
+        <p className="mb-2 text-sm text-zinc-600 dark:text-zinc-400">
           {t.events.sectionSubtitle}
         </p>
+        <div className="pl-10" aria-hidden="true">
+          <div className="h-7 border-l border-dashed border-zinc-900 dark:border-zinc-600"></div>
+        </div>
 
         <EventsCarousel eventMetadata={eventMetadata} />
       </section>
-
-      {/* Skills & Tech Stack Section */}
-      <SkillsSection />
 
       {/* Projects Section */}
       <section aria-labelledby="projects-heading" className="pt-16">
@@ -294,6 +294,9 @@ export default function Home() {
           })}
         </div>
       </section>
+
+      {/* Skills & Tech Stack Section */}
+      <SkillsSection />
 
       {/* Awards and Certificates Section */}
       <section aria-labelledby="awards-heading" className="pt-16">
