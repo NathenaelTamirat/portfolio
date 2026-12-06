@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useRef, useEffect, useCallback } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import Image from "next/image";
 import { FiDownload, FiCopy, FiCheck, FiExternalLink } from "react-icons/fi";
 
@@ -13,16 +13,11 @@ type BrandLogoProps = {
 export function BrandLogo({ className = "", size = 64, priority = false }: BrandLogoProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [copied, setCopied] = useState(false);
-  const [liveStatus, setLiveStatus] = useState("");
   const [menuPos, setMenuPos] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
   const containerRef = useRef<HTMLDivElement>(null);
-  const triggerRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
 
-  const closeMenu = useCallback(() => {
-    setMenuOpen(false);
-  }, []);
-
+  // Close context menu on outside click or Escape
   useEffect(() => {
     function handleOutside(e: MouseEvent) {
       if (
@@ -31,14 +26,13 @@ export function BrandLogo({ className = "", size = 64, priority = false }: Brand
         containerRef.current &&
         !containerRef.current.contains(e.target as Node)
       ) {
-        closeMenu();
+        setMenuOpen(false);
       }
     }
 
     function handleKey(e: KeyboardEvent) {
       if (e.key === "Escape") {
-        closeMenu();
-        triggerRef.current?.focus();
+        setMenuOpen(false);
       }
     }
 
@@ -50,76 +44,40 @@ export function BrandLogo({ className = "", size = 64, priority = false }: Brand
       document.removeEventListener("mousedown", handleOutside);
       document.removeEventListener("keydown", handleKey);
     };
-  }, [menuOpen, closeMenu]);
-
-  const openMenuAt = useCallback((clientX: number, clientY: number) => {
-    const rect = containerRef.current?.getBoundingClientRect();
-    if (rect) {
-      const menuWidth = 228;
-      const maxX = Math.max(0, window.innerWidth - rect.left - menuWidth - 16);
-      const rawX = clientX - rect.left;
-      const clampedX = Math.max(0, Math.min(rawX, maxX));
-      const clampedY = Math.max(0, clientY - rect.top);
-      setMenuPos({ x: clampedX, y: clampedY });
-    }
-    setMenuOpen(true);
-  }, []);
+  }, [menuOpen]);
 
   const handleContextMenu = (e: React.MouseEvent) => {
     e.preventDefault();
-    openMenuAt(e.clientX, e.clientY);
-  };
-
-  const handleKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>) => {
-    if ((e.shiftKey && e.key === "F10") || e.key === "ContextMenu") {
-      e.preventDefault();
-      const rect = containerRef.current?.getBoundingClientRect();
-      if (rect) {
-        openMenuAt(rect.left, rect.bottom);
-      }
+    const rect = containerRef.current?.getBoundingClientRect();
+    if (rect) {
+      setMenuPos({
+        x: Math.min(e.clientX - rect.left, 20),
+        y: e.clientY - rect.top,
+      });
     }
+    setMenuOpen(true);
   };
 
   const handleCopyLink = async () => {
     try {
       await navigator.clipboard.writeText("https://nathenaeltamirat.dev");
       setCopied(true);
-      setLiveStatus("Portfolio URL copied to clipboard");
       setTimeout(() => {
         setCopied(false);
         setMenuOpen(false);
-        setLiveStatus("");
-        triggerRef.current?.focus();
       }, 1200);
     } catch {
-      setLiveStatus("Unable to copy URL");
+      // ignore
     }
   };
 
   return (
-    <div ref={containerRef} className="relative inline-flex select-none">
-      <div role="status" aria-live="polite" className="sr-only">
-        {liveStatus}
-      </div>
-
-      <button
-        ref={triggerRef}
-        type="button"
-        onClick={() => {
-          if (menuOpen) {
-            closeMenu();
-          } else {
-            const rect = containerRef.current?.getBoundingClientRect();
-            if (rect) openMenuAt(rect.left, rect.bottom);
-          }
-        }}
+    <div ref={containerRef} className="relative inline-block select-none">
+      <div
         onContextMenu={handleContextMenu}
-        onKeyDown={handleKeyDown}
-        aria-haspopup="menu"
-        aria-expanded={menuOpen}
-        title="Nathenael Tamirat brand mark (Click or right-click for brand assets)"
-        aria-label="Nathenael Tamirat brand assets menu"
-        className={`relative shrink-0 overflow-hidden rounded-full border border-[var(--border-subtle)] bg-[var(--surface-elevated)] shadow-xs cursor-pointer transition-[transform,border-color,box-shadow] duration-200 hover:scale-105 hover:border-[var(--accent-border)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-canvas)] ${className}`}
+        title="Nathenael Tamirat emblem (Right-click for brand assets)"
+        aria-label="Nathenael Tamirat emblem. Right-click to access brand assets."
+        className={`relative shrink-0 overflow-hidden rounded-full border border-zinc-200 dark:border-white/10 shadow-sm cursor-context-menu transition-[transform,border-color] duration-200 hover:scale-105 hover:border-emerald-500/50 ${className}`}
         style={{ width: size, height: size }}
       >
         <Image
@@ -130,17 +88,18 @@ export function BrandLogo({ className = "", size = 64, priority = false }: Brand
           priority={priority}
           className="object-cover"
         />
-      </button>
+      </div>
 
+      {/* Rule 82: Brand resources context menu on right-click */}
       {menuOpen && (
         <div
           ref={menuRef}
           role="menu"
           aria-label="Brand resources and assets"
-          style={{ top: `${menuPos.y + 8}px`, insetInlineStart: `${menuPos.x}px` }}
-          className="absolute z-[var(--z-popover)] min-w-[228px] rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)]/95 p-1.5 shadow-xl backdrop-blur-md text-xs focus:outline-none"
+          style={{ top: `${menuPos.y + 8}px`, left: `${menuPos.x}px` }}
+          className="absolute z-50 min-w-[210px] rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white/95 dark:bg-zinc-900/95 p-1.5 shadow-xl backdrop-blur-md text-xs animate-in fade-in zoom-in-95 duration-150 focus:outline-none"
         >
-          <div className="px-2.5 py-2 text-xs font-semibold tracking-wide text-[var(--text-muted)] border-b border-[var(--border-subtle)] mb-1">
+          <div className="px-2.5 py-1.5 text-[10px] font-semibold tracking-wider uppercase text-zinc-500 dark:text-zinc-400 border-b border-zinc-100 dark:border-zinc-800/80 mb-1">
             Brand Assets
           </div>
 
@@ -149,9 +108,9 @@ export function BrandLogo({ className = "", size = 64, priority = false }: Brand
             href="/logo.png"
             download="Nathenael-Tamirat-Logo.png"
             onClick={() => setMenuOpen(false)}
-            className="flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-[var(--text-secondary)] hover:bg-[var(--accent-surface)] hover:text-[var(--accent-ink)] focus-visible:outline-none focus-visible:bg-[var(--accent-surface)] focus-visible:text-[var(--accent-ink)] transition-[background-color,color] duration-150 cursor-pointer min-h-[40px]"
+            className="flex items-center gap-2.5 rounded-md px-2.5 py-2 text-zinc-700 dark:text-zinc-200 hover:bg-emerald-500/10 hover:text-emerald-600 dark:hover:text-emerald-400 transition-[background-color,color] duration-150 cursor-pointer min-h-[36px]"
           >
-            <FiDownload size={14} className="shrink-0" aria-hidden="true" />
+            <FiDownload size={14} className="shrink-0" />
             <span>Download Logo (PNG)</span>
           </a>
 
@@ -160,9 +119,9 @@ export function BrandLogo({ className = "", size = 64, priority = false }: Brand
             href="/logo.jpeg"
             download="Nathenael-Tamirat-Emblem.jpeg"
             onClick={() => setMenuOpen(false)}
-            className="flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-[var(--text-secondary)] hover:bg-[var(--accent-surface)] hover:text-[var(--accent-ink)] focus-visible:outline-none focus-visible:bg-[var(--accent-surface)] focus-visible:text-[var(--accent-ink)] transition-[background-color,color] duration-150 cursor-pointer min-h-[40px]"
+            className="flex items-center gap-2.5 rounded-md px-2.5 py-2 text-zinc-700 dark:text-zinc-200 hover:bg-emerald-500/10 hover:text-emerald-600 dark:hover:text-emerald-400 transition-[background-color,color] duration-150 cursor-pointer min-h-[36px]"
           >
-            <FiDownload size={14} className="shrink-0" aria-hidden="true" />
+            <FiDownload size={14} className="shrink-0" />
             <span>Download Emblem (JPEG)</span>
           </a>
 
@@ -172,9 +131,9 @@ export function BrandLogo({ className = "", size = 64, priority = false }: Brand
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => setMenuOpen(false)}
-            className="flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-[var(--text-secondary)] hover:bg-[var(--accent-surface)] hover:text-[var(--accent-ink)] focus-visible:outline-none focus-visible:bg-[var(--accent-surface)] focus-visible:text-[var(--accent-ink)] transition-[background-color,color] duration-150 cursor-pointer min-h-[40px]"
+            className="flex items-center gap-2.5 rounded-md px-2.5 py-2 text-zinc-700 dark:text-zinc-200 hover:bg-emerald-500/10 hover:text-emerald-600 dark:hover:text-emerald-400 transition-[background-color,color] duration-150 cursor-pointer min-h-[36px]"
           >
-            <FiExternalLink size={14} className="shrink-0" aria-hidden="true" />
+            <FiExternalLink size={14} className="shrink-0" />
             <span>View Portrait Photo</span>
           </a>
 
@@ -182,16 +141,16 @@ export function BrandLogo({ className = "", size = 64, priority = false }: Brand
             type="button"
             role="menuitem"
             onClick={handleCopyLink}
-            className="w-full flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-[var(--text-secondary)] hover:bg-[var(--accent-surface)] hover:text-[var(--accent-ink)] focus-visible:outline-none focus-visible:bg-[var(--accent-surface)] focus-visible:text-[var(--accent-ink)] transition-[background-color,color] duration-150 cursor-pointer min-h-[40px] text-start"
+            className="w-full flex items-center gap-2.5 rounded-md px-2.5 py-2 text-zinc-700 dark:text-zinc-200 hover:bg-emerald-500/10 hover:text-emerald-600 dark:hover:text-emerald-400 transition-[background-color,color] duration-150 cursor-pointer min-h-[36px]"
           >
             {copied ? (
               <>
-                <FiCheck size={14} className="shrink-0 text-[var(--accent-ink)]" aria-hidden="true" />
-                <span className="text-[var(--accent-ink)] font-semibold">Link Copied</span>
+                <FiCheck size={14} className="shrink-0 text-emerald-500" />
+                <span className="text-emerald-600 dark:text-emerald-400 font-medium">Link Copied!</span>
               </>
             ) : (
               <>
-                <FiCopy size={14} className="shrink-0" aria-hidden="true" />
+                <FiCopy size={14} className="shrink-0" />
                 <span>Copy Portfolio URL</span>
               </>
             )}
