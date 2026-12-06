@@ -124,7 +124,7 @@ export default function CertificateDock() {
         {/* Rule 67: Tabular numbers for comparisons and counters */}
         <span 
           aria-live="polite"
-          className="text-xs font-mono tabular-nums text-zinc-500 dark:text-zinc-400 select-none tracking-wider"
+          className="text-xs font-mono tabular-nums text-zinc-600 dark:text-zinc-400 select-none tracking-wider"
         >
           {currentIndex + 1}&nbsp;/&nbsp;{total}
         </span>

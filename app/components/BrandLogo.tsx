@@ -99,7 +99,7 @@ export function BrandLogo({ className = "", size = 64, priority = false }: Brand
           style={{ top: `${menuPos.y + 8}px`, left: `${menuPos.x}px` }}
           className="absolute z-50 min-w-[210px] rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white/95 dark:bg-zinc-900/95 p-1.5 shadow-xl backdrop-blur-md text-xs animate-in fade-in zoom-in-95 duration-150 focus:outline-none"
         >
-          <div className="px-2.5 py-1.5 text-[10px] font-semibold tracking-wider uppercase text-zinc-500 dark:text-zinc-400 border-b border-zinc-100 dark:border-zinc-800/80 mb-1">
+          <div className="px-2.5 py-1.5 text-[10px] font-semibold tracking-wider uppercase text-zinc-600 dark:text-zinc-400 border-b border-zinc-100 dark:border-zinc-800/80 mb-1">
             Brand Assets
           </div>
 

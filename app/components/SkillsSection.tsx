@@ -259,7 +259,7 @@ export default function SkillsSection() {
               <span translate="no" className="font-semibold text-zinc-900 dark:text-white">
                 {t.skills.spokenAmharic.name}
               </span>
-              <span className="text-[11px] text-zinc-500 dark:text-zinc-400">
+              <span className="text-[11px] text-zinc-600 dark:text-zinc-400">
                 ({t.skills.spokenAmharic.proficiency})
               </span>
             </div>
@@ -273,7 +273,7 @@ export default function SkillsSection() {
               <span translate="no" className="font-semibold text-zinc-900 dark:text-white">
                 {t.skills.spokenEnglish.name}
               </span>
-              <span className="text-[11px] text-zinc-500 dark:text-zinc-400">
+              <span className="text-[11px] text-zinc-600 dark:text-zinc-400">
                 ({t.skills.spokenEnglish.proficiency})
               </span>
             </div>
