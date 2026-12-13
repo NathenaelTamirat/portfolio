@@ -16,13 +16,17 @@ import {
   FiMail, 
   FiMessageCircle, 
   FiExternalLink, 
+  FiArrowRight,
   FiArrowUpRight 
 } from "react-icons/fi";
 import { SiFreelancer } from "react-icons/si";
 import CertificateDock from "./components/CertificateDock";
+import EducationSection from "./components/EducationSection";
 import SkillsSection from "./components/SkillsSection";
 import FaqSection from "./components/FaqSection";
 import EventsCarousel from "./components/EventsCarousel";
+import ProjectCard from "./components/ProjectCard";
+import { featuredProjects } from "./data/projects";
 import { BrandLogo } from "./components/BrandLogo";
 import { useLanguage } from "./context/LanguageContext";
 
@@ -95,33 +99,6 @@ const experienceMetadata = [
     logoUrl: undefined,
     logoAlt: "Tamirat Bizuneh Legal Service",
     logoFallback: "TB",
-  },
-];
-
-const projectMetadata = [
-  {
-    url: "https://yomtechsolution.com",
-    skills: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
-  },
-  {
-    url: "https://lewidentalclinic.com/login",
-    skills: ["Full-Stack Web Development", "Healthcare Software", "System Design", "UI/UX Design", "Authentication", "Database Management", "Business Process Automation"],
-  },
-  {
-    url: "https://www.bitscollege.edu.et",
-    skills: ["Institutional Portal", "Responsive Design", "Web Development"],
-  },
-  {
-    url: "https://sheba-extentionz.vercel.app",
-    skills: ["E-commerce", "Modern UI", "Catalog Showcase"],
-  },
-  {
-    url: "https://nahom-dental-clinic.vercel.app/#/",
-    skills: ["Web App", "Appointment System", "Patient Portal"],
-  },
-  {
-    url: undefined,
-    skills: ["Issue Tracking", "Workflow Automation", "System Design"],
   },
 ];
 
@@ -278,22 +255,24 @@ export default function Home() {
           {t.projects.sectionTitle}
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {t.projects.items.map((project, idx) => {
-            const meta = projectMetadata[idx];
-            return (
-              <ProjectCard 
-                key={project.title + idx}
-                title={project.title} 
-                url={meta.url}
-                description={project.description} 
-                tag={project.tag}
-                skills={meta.skills}
-                visitLabel={t.projects.visitProject}
-              />
-            );
-          })}
+          {featuredProjects.map((project) => (
+            <ProjectCard key={project.slug} project={project} />
+          ))}
+          {/* Sits in the last, bottom-right cell of the grid */}
+          <div className="flex items-end justify-end">
+            <Link
+              href="/projects"
+              className="group/more inline-flex min-h-[44px] items-center gap-2 rounded-full border border-zinc-300 dark:border-zinc-600 px-5 py-2 text-sm font-semibold text-zinc-900 dark:text-white transition-colors hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-black"
+            >
+              {t.projects.moreProjects}
+              <FiArrowRight size={16} aria-hidden="true" className="transition-transform group-hover/more:translate-x-1" />
+            </Link>
+          </div>
         </div>
       </section>
+
+      {/* Education Section */}
+      <EducationSection />
 
       {/* Skills & Tech Stack Section */}
       <SkillsSection />
@@ -387,76 +366,6 @@ function SocialLink({ href, icon, label }: { href: string; icon: React.ReactNode
     >
       {icon}
     </Link>
-  );
-}
-
-function ProjectCard({ 
-  title, 
-  url, 
-  description, 
-  tag,
-  skills,
-  visitLabel = "Visit Project"
-}: { 
-  title: string; 
-  url?: string; 
-  description: string; 
-  tag?: string;
-  skills?: string[];
-  visitLabel?: string;
-}) {
-  const card = (
-    <div className="group flex h-full flex-col justify-between rounded-none border border-zinc-200 dark:border-zinc-800 bg-transparent p-4 sm:p-6 transition-[border-color,box-shadow] duration-200 hover:border-emerald-500/30 hover:shadow-lg focus-within:border-emerald-500/50">
-      <div className="flex flex-col gap-4">
-        {tag && (
-          <span className="w-fit rounded-full bg-zinc-200 dark:bg-zinc-900 px-3 py-1 text-xs text-zinc-700 dark:text-zinc-300 border border-zinc-300 dark:border-zinc-800 font-medium">
-            {tag}
-          </span>
-        )}
-        <div className="flex flex-col">
-          <h3 translate="no" className="text-base sm:text-lg font-bold text-zinc-900 dark:text-white group-hover:text-emerald-500 dark:group-hover:text-emerald-400 transition-colors">
-            {title}
-          </h3>
-          <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed flex-1">
-            {description}
-          </p>
-        </div>
-      </div>
-      
-      <div className="mt-4 flex flex-col gap-3">
-        {skills && skills.length > 0 && (
-          <div className="flex flex-wrap gap-1.5" aria-label="Technologies used">
-            {skills.map((skill) => (
-              <span 
-                key={skill}
-                translate="no"
-                className="rounded-full bg-zinc-100 dark:bg-zinc-900/80 px-2.5 py-0.5 text-[11px] text-zinc-600 dark:text-zinc-400 border border-zinc-200 dark:border-zinc-800"
-              >
-                {skill}
-              </span>
-            ))}
-          </div>
-        )}
-        {url && (
-          <span className="flex items-center gap-2 text-xs font-semibold text-emerald-600 dark:text-emerald-400 w-fit border border-emerald-500/20 bg-emerald-500/10 px-3 py-1.5 rounded-none transition-[background-color,border-color] duration-150 group-hover:bg-emerald-500/20">
-            <FiExternalLink size={14} aria-hidden="true" /> {visitLabel}
-          </span>
-        )}
-      </div>
-    </div>
-  );
-
-  return url ? (
-    <a 
-      href={url} 
-      target="_blank" 
-      rel="noopener noreferrer" 
-      className="block h-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-black cursor-pointer"
-    >
-      {card}
-    </a>
-  ) : (
-    card
   );
 }
 

@@ -5,6 +5,9 @@ export type TranslationSchema = {
     skipToContent: string;
     toggleTheme: string;
     selectLanguage: string;
+    home: string;
+    views: string;
+    notFound: string;
   };
   hero: {
     availableForWork: string;
@@ -59,9 +62,34 @@ export type TranslationSchema = {
   projects: {
     sectionTitle: string;
     visitProject: string;
+    moreProjects: string;
+    viewDetails: string;
+    allTitle: string;
+    allSubtitle: string;
+    overview: string;
+    keyFeatures: string;
+    techStack: string;
+    role: string;
+    liveSite: string;
+    sourceCode: string;
+    moreOnGithub: string;
+    backToProjects: string;
+    deployed: string;
+    notDeployed: string;
+    openSource: string;
+    nda: string;
     items: {
       title: string;
       tag: string;
+      description: string;
+    }[];
+  };
+  education: {
+    sectionTitle: string;
+    sectionSubtitle: string;
+    items: {
+      period: string;
+      program: string;
       description: string;
     }[];
   };
@@ -103,6 +131,9 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       skipToContent: "Skip to content",
       toggleTheme: "Toggle theme",
       selectLanguage: "Change language",
+      home: "Home",
+      views: "views",
+      notFound: "This page does not exist.",
     },
     hero: {
       availableForWork: "Available for work",
@@ -213,6 +244,22 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
     projects: {
       sectionTitle: "Featured Projects",
       visitProject: "Visit Project",
+      moreProjects: "More projects",
+      viewDetails: "View details",
+      allTitle: "All Projects",
+      allSubtitle: "Client systems, team products, and personal builds, with what each one does and what it is built with.",
+      overview: "Overview",
+      keyFeatures: "Key features",
+      techStack: "Tech stack",
+      role: "Role",
+      liveSite: "Live site",
+      sourceCode: "Source code",
+      moreOnGithub: "More on GitHub",
+      backToProjects: "All projects",
+      deployed: "Deployed",
+      notDeployed: "Not deployed",
+      openSource: "Open source",
+      nda: "NDA",
       items: [
         {
           title: "YOM Technology",
@@ -244,6 +291,32 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
           tag: "Web App",
           description: "A system for tracking, managing, and resolving issues efficiently across engineering teams and internal operational workflows.",
         },
+        {
+          title: "BITS Exam Bank Bot",
+          tag: "Telegram Bot",
+          description: "A Telegram bot I built so BITS College students can share past exams and help each other study. It collects each exam and posts it to one organized channel.",
+        },
+      ],
+    },
+    education: {
+      sectionTitle: "Education",
+      sectionSubtitle: "Where I have studied, from grade school to my software engineering degree.",
+      items: [
+        {
+          period: "2024 — Nov 2029 (Expected)",
+          program: "Software Engineering",
+          description: "I am currently studying software engineering here. Alongside my courses I have led GDG on Campus as Technical Lead and taught Object-Oriented Programming labs as a teaching assistant.",
+        },
+        {
+          period: "Grade 11 – 12",
+          program: "High School",
+          description: "I completed grades 11 and 12 here before starting college.",
+        },
+        {
+          period: "Grade 3 – 10",
+          program: "Primary & Secondary School",
+          description: "I studied here from grade 3 through grade 10.",
+        },
       ],
     },
     certificates: {
@@ -252,6 +325,7 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       prev: "Previous certificates",
       next: "Next certificates",
       items: [
+        { title: "GDG on Campus Core Team 2025–2026", subtitle: "Google Developer Group · BITS College" },
         { title: "Android Developer Fundamentals", subtitle: "Udacity" },
         { title: "Artificial Intelligence", subtitle: "Udacity" },
         { title: "Data Analysis Fundamentals", subtitle: "Udacity" },
@@ -305,6 +379,9 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       skipToContent: "跳转至主要内容",
       toggleTheme: "切换主题",
       selectLanguage: "选择语言",
+      home: "首页",
+      views: "次浏览",
+      notFound: "页面不存在。",
     },
     hero: {
       availableForWork: "可承接项目 / 接受工作",
@@ -415,6 +492,22 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
     projects: {
       sectionTitle: "精选项目作品",
       visitProject: "访问项目",
+      moreProjects: "更多项目",
+      viewDetails: "查看详情",
+      allTitle: "全部项目",
+      allSubtitle: "客户系统、团队产品与个人作品：介绍每个项目的功能与所用技术。",
+      overview: "概述",
+      keyFeatures: "主要功能",
+      techStack: "技术栈",
+      role: "角色",
+      liveSite: "在线访问",
+      sourceCode: "源代码",
+      moreOnGithub: "在 GitHub 查看更多",
+      backToProjects: "全部项目",
+      deployed: "已上线",
+      notDeployed: "未上线",
+      openSource: "开源",
+      nda: "保密协议",
       items: [
         {
           title: "YOM Technology",
@@ -446,6 +539,32 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
           tag: "Web 应用",
           description: "面向工程产研团队的缺陷追踪与工单系统，支撑团队高效排期、透明流转并加速关键技术问题的闭环解决。",
         },
+        {
+          title: "BITS 试题库机器人",
+          tag: "Telegram 机器人",
+          description: "我为 BITS College 学生开发的 Telegram 机器人，方便大家分享往年试题、互相帮助学习。它会收集每份试题，并统一发布到一个分类清晰的频道。",
+        },
+      ],
+    },
+    education: {
+      sectionTitle: "教育经历",
+      sectionSubtitle: "从小学到软件工程专业的求学历程。",
+      items: [
+        {
+          period: "2024 — 2029年11月（预计）",
+          program: "软件工程",
+          description: "目前在此攻读软件工程。学习之余，我曾担任 GDG on Campus 技术负责人，并作为助教讲授面向对象编程实验课。",
+        },
+        {
+          period: "11 – 12 年级",
+          program: "高中",
+          description: "在进入大学之前，我在这里完成了 11 和 12 年级的学业。",
+        },
+        {
+          period: "3 – 10 年级",
+          program: "小学与中学",
+          description: "我在这里从 3 年级读到 10 年级。",
+        },
       ],
     },
     certificates: {
@@ -454,6 +573,7 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       prev: "上一张证书",
       next: "下一张证书",
       items: [
+        { title: "GDG on Campus 核心团队 2025–2026", subtitle: "Google Developer Group · BITS College" },
         { title: "Android 开发者核心基石", subtitle: "Udacity" },
         { title: "人工智能专业认证", subtitle: "Udacity" },
         { title: "数据分析核心技术", subtitle: "Udacity" },
@@ -507,6 +627,9 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       skipToContent: "मुख्य सामग्री पर जाएं",
       toggleTheme: "थीम बदलें",
       selectLanguage: "भाषा चुनें",
+      home: "होम",
+      views: "बार देखा गया",
+      notFound: "यह पेज मौजूद नहीं है।",
     },
     hero: {
       availableForWork: "काम के लिए उपलब्ध",
@@ -617,6 +740,22 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
     projects: {
       sectionTitle: "प्रमुख परियोजनाएं",
       visitProject: "परियोजना देखें",
+      moreProjects: "और प्रोजेक्ट",
+      viewDetails: "विवरण देखें",
+      allTitle: "सभी प्रोजेक्ट",
+      allSubtitle: "क्लाइंट सिस्टम, टीम उत्पाद और निजी प्रोजेक्ट: हर एक क्या करता है और किससे बना है।",
+      overview: "परिचय",
+      keyFeatures: "मुख्य विशेषताएँ",
+      techStack: "तकनीकी स्टैक",
+      role: "भूमिका",
+      liveSite: "लाइव साइट",
+      sourceCode: "सोर्स कोड",
+      moreOnGithub: "GitHub पर और देखें",
+      backToProjects: "सभी प्रोजेक्ट",
+      deployed: "लाइव",
+      notDeployed: "लाइव नहीं",
+      openSource: "ओपन सोर्स",
+      nda: "NDA",
       items: [
         {
           title: "YOM Technology",
@@ -648,6 +787,32 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
           tag: "वेब ऐप",
           description: "इंजीनियरिंग टीमों और आंतरिक वर्कफ़्लो में समस्याओं को कुशलतापूर्वक ट्रैक और हल करने की प्रणाली।",
         },
+        {
+          title: "BITS परीक्षा बैंक बॉट",
+          tag: "Telegram बॉट",
+          description: "BITS College के छात्रों के लिए मेरा बनाया Telegram बॉट, जिससे वे पिछली परीक्षाएँ साझा कर एक-दूसरे की पढ़ाई में मदद कर सकें। यह हर परीक्षा को एक व्यवस्थित चैनल पर पोस्ट करता है।",
+        },
+      ],
+    },
+    education: {
+      sectionTitle: "शिक्षा",
+      sectionSubtitle: "स्कूल से लेकर सॉफ्टवेयर इंजीनियरिंग की डिग्री तक मेरी पढ़ाई।",
+      items: [
+        {
+          period: "2024 — नवंबर 2029 (अपेक्षित)",
+          program: "सॉफ्टवेयर इंजीनियरिंग",
+          description: "मैं अभी यहाँ सॉफ्टवेयर इंजीनियरिंग पढ़ रहा हूँ। पढ़ाई के साथ मैंने GDG on Campus में टेक्निकल लीड की भूमिका निभाई और टीचिंग असिस्टेंट के रूप में ऑब्जेक्ट-ओरिएंटेड प्रोग्रामिंग लैब पढ़ाई।",
+        },
+        {
+          period: "कक्षा 11 – 12",
+          program: "हाई स्कूल",
+          description: "कॉलेज शुरू करने से पहले मैंने यहाँ कक्षा 11 और 12 पूरी की।",
+        },
+        {
+          period: "कक्षा 3 – 10",
+          program: "प्राथमिक और माध्यमिक विद्यालय",
+          description: "मैंने यहाँ कक्षा 3 से कक्षा 10 तक पढ़ाई की।",
+        },
       ],
     },
     certificates: {
@@ -656,6 +821,7 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       prev: "पिछला प्रमाणपत्र",
       next: "अगला प्रमाणपत्र",
       items: [
+        { title: "GDG on Campus कोर टीम 2025–2026", subtitle: "Google Developer Group · BITS College" },
         { title: "एंड्रॉइड डेवलपर फंडामेंटल्स", subtitle: "Udacity" },
         { title: "आर्टिफिशियल इंटेलिजेंस", subtitle: "Udacity" },
         { title: "डेटा विश्लेषण फंडामेंटल्स", subtitle: "Udacity" },
@@ -709,6 +875,9 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       skipToContent: "Saltar al contenido",
       toggleTheme: "Cambiar tema",
       selectLanguage: "Seleccionar idioma",
+      home: "Inicio",
+      views: "visitas",
+      notFound: "Esta página no existe.",
     },
     hero: {
       availableForWork: "Disponible para trabajar",
@@ -819,6 +988,22 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
     projects: {
       sectionTitle: "Proyectos Destacados",
       visitProject: "Visitar Proyecto",
+      moreProjects: "Más proyectos",
+      viewDetails: "Ver detalles",
+      allTitle: "Todos los proyectos",
+      allSubtitle: "Sistemas para clientes, productos en equipo y proyectos personales: qué hace cada uno y con qué está construido.",
+      overview: "Descripción general",
+      keyFeatures: "Funciones principales",
+      techStack: "Tecnologías",
+      role: "Rol",
+      liveSite: "Sitio en vivo",
+      sourceCode: "Código fuente",
+      moreOnGithub: "Más en GitHub",
+      backToProjects: "Todos los proyectos",
+      deployed: "Desplegado",
+      notDeployed: "No desplegado",
+      openSource: "Código abierto",
+      nda: "NDA",
       items: [
         {
           title: "YOM Technology",
@@ -850,6 +1035,32 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
           tag: "Aplicación Web",
           description: "Plataforma para registrar, gestionar y resolver incidencias de manera ágil entre equipos de ingeniería y operaciones.",
         },
+        {
+          title: "Bot del banco de exámenes de BITS",
+          tag: "Bot de Telegram",
+          description: "Un bot de Telegram que creé para que los estudiantes de BITS College compartan exámenes anteriores y se ayuden a estudiar. Recopila cada examen y lo publica en un canal organizado.",
+        },
+      ],
+    },
+    education: {
+      sectionTitle: "Educación",
+      sectionSubtitle: "Dónde he estudiado, desde la escuela hasta mi carrera de ingeniería de software.",
+      items: [
+        {
+          period: "2024 — Nov 2029 (previsto)",
+          program: "Ingeniería de Software",
+          description: "Actualmente estudio ingeniería de software aquí. Además de mis cursos, he sido líder técnico de GDG on Campus y he impartido laboratorios de programación orientada a objetos como asistente de enseñanza.",
+        },
+        {
+          period: "Grados 11 – 12",
+          program: "Secundaria superior",
+          description: "Completé aquí los grados 11 y 12 antes de empezar la universidad.",
+        },
+        {
+          period: "Grados 3 – 10",
+          program: "Primaria y secundaria",
+          description: "Estudié aquí desde el grado 3 hasta el grado 10.",
+        },
       ],
     },
     certificates: {
@@ -858,6 +1069,7 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       prev: "Certificados anteriores",
       next: "Certificados siguientes",
       items: [
+        { title: "Equipo central de GDG on Campus 2025–2026", subtitle: "Google Developer Group · BITS College" },
         { title: "Fundamentos de Desarrollo Android", subtitle: "Udacity" },
         { title: "Inteligencia Artificial", subtitle: "Udacity" },
         { title: "Fundamentos de Análisis de Datos", subtitle: "Udacity" },
@@ -911,6 +1123,9 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       skipToContent: "Zum Inhalt springen",
       toggleTheme: "Design wechseln",
       selectLanguage: "Sprache wählen",
+      home: "Start",
+      views: "Aufrufe",
+      notFound: "Diese Seite existiert nicht.",
     },
     hero: {
       availableForWork: "Verfügbar für Projekte",
@@ -1021,6 +1236,22 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
     projects: {
       sectionTitle: "Ausgewählte Projekte",
       visitProject: "Projekt ansehen",
+      moreProjects: "Weitere Projekte",
+      viewDetails: "Details ansehen",
+      allTitle: "Alle Projekte",
+      allSubtitle: "Kundensysteme, Teamprodukte und eigene Projekte: was sie leisten und womit sie gebaut sind.",
+      overview: "Überblick",
+      keyFeatures: "Hauptfunktionen",
+      techStack: "Technologien",
+      role: "Rolle",
+      liveSite: "Live-Seite",
+      sourceCode: "Quellcode",
+      moreOnGithub: "Mehr auf GitHub",
+      backToProjects: "Alle Projekte",
+      deployed: "Online",
+      notDeployed: "Nicht online",
+      openSource: "Open Source",
+      nda: "NDA",
       items: [
         {
           title: "YOM Technology",
@@ -1052,6 +1283,32 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
           tag: "Web-App",
           description: "Effizientes System zur Nachverfolgung und Lösung technischer Aufgaben und Team-Workflows.",
         },
+        {
+          title: "BITS Prüfungsarchiv-Bot",
+          tag: "Telegram-Bot",
+          description: "Ein Telegram-Bot, den ich entwickelt habe, damit Studierende am BITS College alte Prüfungen teilen und sich beim Lernen helfen können. Er sammelt jede Prüfung und stellt sie in einen geordneten Kanal.",
+        },
+      ],
+    },
+    education: {
+      sectionTitle: "Ausbildung",
+      sectionSubtitle: "Mein Bildungsweg von der Schule bis zum Softwaretechnik-Studium.",
+      items: [
+        {
+          period: "2024 — Nov 2029 (voraussichtlich)",
+          program: "Softwaretechnik",
+          description: "Ich studiere hier derzeit Softwaretechnik. Neben dem Studium war ich Technical Lead bei GDG on Campus und habe als Lehrassistent Übungen zur objektorientierten Programmierung geleitet.",
+        },
+        {
+          period: "Klasse 11 – 12",
+          program: "Oberstufe",
+          description: "Hier habe ich vor dem Studium die Klassen 11 und 12 abgeschlossen.",
+        },
+        {
+          period: "Klasse 3 – 10",
+          program: "Grund- und Sekundarschule",
+          description: "Hier bin ich von der 3. bis zur 10. Klasse zur Schule gegangen.",
+        },
       ],
     },
     certificates: {
@@ -1060,6 +1317,7 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       prev: "Vorherige Zertifikate",
       next: "Nächste Zertifikate",
       items: [
+        { title: "GDG on Campus Core Team 2025–2026", subtitle: "Google Developer Group · BITS College" },
         { title: "Android Developer Fundamentals", subtitle: "Udacity" },
         { title: "Artificial Intelligence", subtitle: "Udacity" },
         { title: "Data Analysis Fundamentals", subtitle: "Udacity" },
@@ -1113,6 +1371,9 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       skipToContent: "Passer au contenu",
       toggleTheme: "Changer de thème",
       selectLanguage: "Choisir la langue",
+      home: "Accueil",
+      views: "vues",
+      notFound: "Cette page n’existe pas.",
     },
     hero: {
       availableForWork: "Disponible pour travailler",
@@ -1223,6 +1484,22 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
     projects: {
       sectionTitle: "Projets à la Une",
       visitProject: "Voir le projet",
+      moreProjects: "Plus de projets",
+      viewDetails: "Voir les détails",
+      allTitle: "Tous les projets",
+      allSubtitle: "Systèmes clients, produits d’équipe et projets personnels : ce que fait chacun et avec quoi il est construit.",
+      overview: "Présentation",
+      keyFeatures: "Fonctionnalités clés",
+      techStack: "Technologies",
+      role: "Rôle",
+      liveSite: "Site en ligne",
+      sourceCode: "Code source",
+      moreOnGithub: "Plus sur GitHub",
+      backToProjects: "Tous les projets",
+      deployed: "Déployé",
+      notDeployed: "Non déployé",
+      openSource: "Open source",
+      nda: "NDA",
       items: [
         {
           title: "YOM Technology",
@@ -1254,6 +1531,32 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
           tag: "Application Web",
           description: "Outil de suivi et de résolution efficace des anomalies au sein des équipes d'ingénierie logicielle.",
         },
+        {
+          title: "Bot de la banque d’examens BITS",
+          tag: "Bot Telegram",
+          description: "Un bot Telegram que j’ai créé pour que les étudiants de BITS College partagent d’anciens examens et s’entraident. Il recueille chaque examen et le publie dans un canal organisé.",
+        },
+      ],
+    },
+    education: {
+      sectionTitle: "Formation",
+      sectionSubtitle: "Mon parcours scolaire, de l’école à mes études en génie logiciel.",
+      items: [
+        {
+          period: "2024 — Nov 2029 (prévu)",
+          program: "Génie logiciel",
+          description: "J’y étudie actuellement le génie logiciel. En parallèle, j’ai été responsable technique de GDG on Campus et j’ai animé des travaux pratiques de programmation orientée objet comme assistant d’enseignement.",
+        },
+        {
+          period: "11e – 12e année",
+          program: "Lycée",
+          description: "J’y ai terminé les 11e et 12e années avant d’entrer à l’université.",
+        },
+        {
+          period: "3e – 10e année",
+          program: "École primaire et secondaire",
+          description: "J’y ai étudié de la 3e à la 10e année.",
+        },
       ],
     },
     certificates: {
@@ -1262,6 +1565,7 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       prev: "Certificats précédents",
       next: "Certificats suivants",
       items: [
+        { title: "Équipe principale GDG on Campus 2025–2026", subtitle: "Google Developer Group · BITS College" },
         { title: "Fondamentaux du Développement Android", subtitle: "Udacity" },
         { title: "Intelligence Artificielle", subtitle: "Udacity" },
         { title: "Fondamentaux de l'Analyse de Données", subtitle: "Udacity" },
@@ -1315,6 +1619,9 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       skipToContent: "コンテンツへスキップ",
       toggleTheme: "テーマ切り替え",
       selectLanguage: "言語を選択",
+      home: "ホーム",
+      views: "回表示",
+      notFound: "このページは存在しません。",
     },
     hero: {
       availableForWork: "案件・就職対応可能",
@@ -1425,6 +1732,22 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
     projects: {
       sectionTitle: "注目のプロジェクト",
       visitProject: "プロジェクトを見る",
+      moreProjects: "その他のプロジェクト",
+      viewDetails: "詳細を見る",
+      allTitle: "すべてのプロジェクト",
+      allSubtitle: "クライアント向けシステム、チーム開発、個人制作について、機能と使用技術を紹介します。",
+      overview: "概要",
+      keyFeatures: "主な機能",
+      techStack: "技術スタック",
+      role: "役割",
+      liveSite: "公開サイト",
+      sourceCode: "ソースコード",
+      moreOnGithub: "GitHub でもっと見る",
+      backToProjects: "すべてのプロジェクト",
+      deployed: "公開中",
+      notDeployed: "未公開",
+      openSource: "オープンソース",
+      nda: "NDA",
       items: [
         {
           title: "YOM Technology",
@@ -1456,6 +1779,32 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
           tag: "Webアプリ",
           description: "開発チームと運用チーム間の課題追跡、進捗管理、迅速な問題解決を支援するワークフローシステム。",
         },
+        {
+          title: "BITS 過去問バンクボット",
+          tag: "Telegram ボット",
+          description: "BITS College の学生が過去の試験問題を共有し、助け合って学べるように開発した Telegram ボットです。集めた試験問題を整理された一つのチャンネルに投稿します。",
+        },
+      ],
+    },
+    education: {
+      sectionTitle: "学歴",
+      sectionSubtitle: "小学校からソフトウェア工学の学位課程までの学びの歩みです。",
+      items: [
+        {
+          period: "2024 — 2029年11月（予定）",
+          program: "ソフトウェア工学",
+          description: "現在、ソフトウェア工学を学んでいます。学業と並行して GDG on Campus のテクニカルリードを務め、ティーチングアシスタントとしてオブジェクト指向プログラミングの実習を担当しました。",
+        },
+        {
+          period: "11 – 12年生",
+          program: "高等学校",
+          description: "大学入学前に、ここで11年生と12年生を修了しました。",
+        },
+        {
+          period: "3 – 10年生",
+          program: "初等・中等教育",
+          description: "3年生から10年生までここで学びました。",
+        },
       ],
     },
     certificates: {
@@ -1464,6 +1813,7 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       prev: "前の認定証",
       next: "次の認定証",
       items: [
+        { title: "GDG on Campus コアチーム 2025–2026", subtitle: "Google Developer Group · BITS College" },
         { title: "Android デベロッパー基礎", subtitle: "Udacity" },
         { title: "人工知能 (AI) 認定", subtitle: "Udacity" },
         { title: "データ分析ファンダメンタルズ", subtitle: "Udacity" },
@@ -1517,6 +1867,9 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       skipToContent: "Перейти к содержанию",
       toggleTheme: "Переключить тему",
       selectLanguage: "Выбрать язык",
+      home: "Главная",
+      views: "просмотров",
+      notFound: "Такой страницы нет.",
     },
     hero: {
       availableForWork: "Открыт для предложений",
@@ -1627,6 +1980,22 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
     projects: {
       sectionTitle: "Избранные проекты",
       visitProject: "Перейти к проекту",
+      moreProjects: "Другие проекты",
+      viewDetails: "Подробнее",
+      allTitle: "Все проекты",
+      allSubtitle: "Клиентские системы, командные продукты и личные разработки: что делает каждый проект и на чём он построен.",
+      overview: "Обзор",
+      keyFeatures: "Основные возможности",
+      techStack: "Технологии",
+      role: "Роль",
+      liveSite: "Открыть сайт",
+      sourceCode: "Исходный код",
+      moreOnGithub: "Больше на GitHub",
+      backToProjects: "Все проекты",
+      deployed: "Запущен",
+      notDeployed: "Не запущен",
+      openSource: "Открытый код",
+      nda: "NDA",
       items: [
         {
           title: "YOM Technology",
@@ -1658,6 +2027,32 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
           tag: "Веб-приложение",
           description: "Система отслеживания и оперативного решения задач и инцидентов для команд разработки и операций.",
         },
+        {
+          title: "Бот банка экзаменов BITS",
+          tag: "Telegram-бот",
+          description: "Telegram-бот, который я создал, чтобы студенты BITS College делились прошлыми экзаменами и помогали друг другу учиться. Он собирает экзамены и публикует их в одном упорядоченном канале.",
+        },
+      ],
+    },
+    education: {
+      sectionTitle: "Образование",
+      sectionSubtitle: "Где я учился: от школы до программной инженерии в колледже.",
+      items: [
+        {
+          period: "2024 — Ноя 2029 (ожидается)",
+          program: "Программная инженерия",
+          description: "Сейчас я изучаю здесь программную инженерию. Параллельно с учёбой я был техническим лидером GDG on Campus и вёл лабораторные по объектно-ориентированному программированию как ассистент преподавателя.",
+        },
+        {
+          period: "11 – 12 классы",
+          program: "Старшая школа",
+          description: "Здесь я окончил 11 и 12 классы перед поступлением в колледж.",
+        },
+        {
+          period: "3 – 10 классы",
+          program: "Начальная и средняя школа",
+          description: "Я учился здесь с 3 по 10 класс.",
+        },
       ],
     },
     certificates: {
@@ -1666,6 +2061,7 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       prev: "Предыдущие сертификаты",
       next: "Следующие сертификаты",
       items: [
+        { title: "Основная команда GDG on Campus 2025–2026", subtitle: "Google Developer Group · BITS College" },
         { title: "Android Developer Fundamentals", subtitle: "Udacity" },
         { title: "Искусственный интеллект", subtitle: "Udacity" },
         { title: "Основы анализа данных", subtitle: "Udacity" },
@@ -1719,6 +2115,9 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       skipToContent: "Pular para o conteúdo",
       toggleTheme: "Alternar tema",
       selectLanguage: "Mudar idioma",
+      home: "Início",
+      views: "visualizações",
+      notFound: "Esta página não existe.",
     },
     hero: {
       availableForWork: "Disponível para trabalho",
@@ -1829,6 +2228,22 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
     projects: {
       sectionTitle: "Projetos em Destaque",
       visitProject: "Ver Projeto",
+      moreProjects: "Mais projetos",
+      viewDetails: "Ver detalhes",
+      allTitle: "Todos os projetos",
+      allSubtitle: "Sistemas para clientes, produtos em equipe e projetos pessoais: o que cada um faz e com o que foi construído.",
+      overview: "Visão geral",
+      keyFeatures: "Principais recursos",
+      techStack: "Tecnologias",
+      role: "Função",
+      liveSite: "Site no ar",
+      sourceCode: "Código-fonte",
+      moreOnGithub: "Mais no GitHub",
+      backToProjects: "Todos os projetos",
+      deployed: "No ar",
+      notDeployed: "Fora do ar",
+      openSource: "Código aberto",
+      nda: "NDA",
       items: [
         {
           title: "YOM Technology",
@@ -1860,6 +2275,32 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
           tag: "Web App",
           description: "Sistema para monitoramento e resolução eficiente de incidentes entre equipes de engenharia e operações.",
         },
+        {
+          title: "Bot do banco de provas do BITS",
+          tag: "Bot do Telegram",
+          description: "Um bot do Telegram que criei para os estudantes do BITS College compartilharem provas anteriores e se ajudarem nos estudos. Ele reúne cada prova e a publica em um canal organizado.",
+        },
+      ],
+    },
+    education: {
+      sectionTitle: "Formação",
+      sectionSubtitle: "Onde estudei, da escola até o curso de engenharia de software.",
+      items: [
+        {
+          period: "2024 — Nov 2029 (previsto)",
+          program: "Engenharia de Software",
+          description: "Atualmente estudo engenharia de software aqui. Além das aulas, fui líder técnico do GDG on Campus e ministrei laboratórios de programação orientada a objetos como assistente de ensino.",
+        },
+        {
+          period: "11º – 12º ano",
+          program: "Ensino médio",
+          description: "Concluí aqui o 11º e o 12º ano antes de entrar na faculdade.",
+        },
+        {
+          period: "3º – 10º ano",
+          program: "Ensino fundamental e médio",
+          description: "Estudei aqui do 3º ao 10º ano.",
+        },
       ],
     },
     certificates: {
@@ -1868,6 +2309,7 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       prev: "Certificados anteriores",
       next: "Certificados seguintes",
       items: [
+        { title: "Equipe principal do GDG on Campus 2025–2026", subtitle: "Google Developer Group · BITS College" },
         { title: "Fundamentos de Desenvolvimento Android", subtitle: "Udacity" },
         { title: "Inteligência Artificial", subtitle: "Udacity" },
         { title: "Fundamentos de Análise de Dados", subtitle: "Udacity" },
@@ -1921,6 +2363,9 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       skipToContent: "본문 바로가기",
       toggleTheme: "테마 전환",
       selectLanguage: "언어 변경",
+      home: "홈",
+      views: "회 조회",
+      notFound: "존재하지 않는 페이지입니다.",
     },
     hero: {
       availableForWork: "프로젝트 및 협업 가능",
@@ -2031,6 +2476,22 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
     projects: {
       sectionTitle: "주요 프로젝트",
       visitProject: "프로젝트 방문",
+      moreProjects: "더 많은 프로젝트",
+      viewDetails: "자세히 보기",
+      allTitle: "전체 프로젝트",
+      allSubtitle: "고객 시스템, 팀 제품, 개인 프로젝트의 기능과 사용 기술을 소개합니다.",
+      overview: "개요",
+      keyFeatures: "주요 기능",
+      techStack: "기술 스택",
+      role: "역할",
+      liveSite: "라이브 사이트",
+      sourceCode: "소스 코드",
+      moreOnGithub: "GitHub에서 더 보기",
+      backToProjects: "전체 프로젝트",
+      deployed: "배포됨",
+      notDeployed: "미배포",
+      openSource: "오픈 소스",
+      nda: "NDA",
       items: [
         {
           title: "YOM Technology",
@@ -2062,6 +2523,32 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
           tag: "웹 애플리케이션",
           description: "엔지니어링 팀 전반의 버그 추적, 업무 처리 및 생산성 최적화를 지원하는 시스템.",
         },
+        {
+          title: "BITS 기출문제 은행 봇",
+          tag: "Telegram 봇",
+          description: "BITS College 학생들이 기출문제를 공유하며 서로의 공부를 도울 수 있도록 만든 Telegram 봇입니다. 수집한 시험 자료를 정리된 하나의 채널에 게시합니다.",
+        },
+      ],
+    },
+    education: {
+      sectionTitle: "학력",
+      sectionSubtitle: "초등학교부터 소프트웨어 공학 전공까지의 학업 과정입니다.",
+      items: [
+        {
+          period: "2024 — 2029년 11월 (예정)",
+          program: "소프트웨어 공학",
+          description: "현재 이곳에서 소프트웨어 공학을 공부하고 있습니다. 학업과 함께 GDG on Campus 테크니컬 리드를 맡았고, 조교로서 객체 지향 프로그래밍 실습을 가르쳤습니다.",
+        },
+        {
+          period: "11 – 12학년",
+          program: "고등학교",
+          description: "대학 입학 전 이곳에서 11학년과 12학년을 마쳤습니다.",
+        },
+        {
+          period: "3 – 10학년",
+          program: "초등 및 중등학교",
+          description: "이곳에서 3학년부터 10학년까지 공부했습니다.",
+        },
       ],
     },
     certificates: {
@@ -2070,6 +2557,7 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       prev: "이전 인증서",
       next: "다음 인증서",
       items: [
+        { title: "GDG on Campus 코어 팀 2025–2026", subtitle: "Google Developer Group · BITS College" },
         { title: "안드로이드 개발자 핵심 기초", subtitle: "Udacity" },
         { title: "인공지능 (AI) 전문가 인증", subtitle: "Udacity" },
         { title: "데이터 분석 기초 과정", subtitle: "Udacity" },
@@ -2123,6 +2611,9 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       skipToContent: "ወደ ዋናው ይዘት ይለፉ",
       toggleTheme: "ገጽታ ይቀይሩ",
       selectLanguage: "ቋንቋ ይምረጡ",
+      home: "መነሻ",
+      views: "እይታዎች",
+      notFound: "ይህ ገጽ የለም።",
     },
     hero: {
       availableForWork: "ለስራ ክፍት",
@@ -2233,6 +2724,22 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
     projects: {
       sectionTitle: "ተለይተው የቀረቡ ፕሮጀክቶች",
       visitProject: "ፕሮጀክቱን ይመልከቱ",
+      moreProjects: "ተጨማሪ ፕሮጀክቶች",
+      viewDetails: "ዝርዝሩን ይመልከቱ",
+      allTitle: "ሁሉም ፕሮጀክቶች",
+      allSubtitle: "የደንበኛ ሲስተሞች፣ የቡድን ምርቶች እና የግል ፕሮጀክቶች፦ እያንዳንዱ ምን እንደሚሰራ እና በምን እንደተገነባ።",
+      overview: "አጠቃላይ እይታ",
+      keyFeatures: "ዋና ዋና ባህሪያት",
+      techStack: "የተጠቀምኩባቸው ቴክኖሎጂዎች",
+      role: "ሚና",
+      liveSite: "ድረ-ገጹን ይክፈቱ",
+      sourceCode: "ምንጭ ኮድ",
+      moreOnGithub: "ተጨማሪ በ GitHub",
+      backToProjects: "ሁሉም ፕሮጀክቶች",
+      deployed: "ስራ ላይ የዋለ",
+      notDeployed: "ስራ ላይ ያልዋለ",
+      openSource: "ክፍት ምንጭ",
+      nda: "NDA",
       items: [
         {
           title: "YOM Technology",
@@ -2264,6 +2771,32 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
           tag: "የድር መተግበሪያ",
           description: "በምህንድስና ቡድኖች ውስጥ ቴክኒካዊ ችግሮችን ለመከታተል፣ ለማስተዳደር እና በፍጥነት ለመፍታት የሚያስችል ስርዓት።",
         },
+        {
+          title: "የ BITS ፈተና ባንክ ቦት",
+          tag: "የቴሌግራም ቦት",
+          description: "የ BITS College ተማሪዎች ያለፉ ፈተናዎችን እንዲያጋሩ እና በጥናት እንዲረዳዱ የሰራሁት የቴሌግራም ቦት ነው። እያንዳንዱን ፈተና ሰብስቦ በአንድ የተደራጀ ቻናል ላይ ይለጥፋል።",
+        },
+      ],
+    },
+    education: {
+      sectionTitle: "ትምህርት",
+      sectionSubtitle: "ከአንደኛ ደረጃ ትምህርት ቤት እስከ ሶፍትዌር ምህንድስና ድረስ የተማርኩባቸው ቦታዎች።",
+      items: [
+        {
+          period: "2024 — ኅዳር 2029 (የሚጠበቅ)",
+          program: "ሶፍትዌር ምህንድስና",
+          description: "በአሁኑ ጊዜ እዚህ ሶፍትዌር ምህንድስና እየተማርኩ ነው። ከትምህርቴ ጎን ለጎን የ GDG on Campus ቴክኒካል መሪ ሆኜ ሰርቻለሁ፤ እንዲሁም በረዳት መምህርነት የ Object-Oriented Programming ላብራቶሪ አስተምሬያለሁ።",
+        },
+        {
+          period: "11ኛ – 12ኛ ክፍል",
+          program: "ሁለተኛ ደረጃ ትምህርት ቤት",
+          description: "ኮሌጅ ከመግባቴ በፊት 11ኛ እና 12ኛ ክፍልን እዚህ አጠናቅቄያለሁ።",
+        },
+        {
+          period: "3ኛ – 10ኛ ክፍል",
+          program: "አንደኛና ሁለተኛ ደረጃ ትምህርት ቤት",
+          description: "ከ3ኛ እስከ 10ኛ ክፍል እዚህ ተምሬያለሁ።",
+        },
       ],
     },
     certificates: {
@@ -2272,6 +2805,7 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       prev: "ቀደም ሲል ያሉ ሰርተፊኬቶች",
       next: "ቀጣይ ሰርተፊኬቶች",
       items: [
+        { title: "የ GDG on Campus ዋና ቡድን 2025–2026", subtitle: "Google Developer Group · BITS College" },
         { title: "የአንድሮይድ ልማት መሰረታዊያን", subtitle: "Udacity" },
         { title: "አርቴፊሻል ኢንተለጀንስ (AI)", subtitle: "Udacity" },
         { title: "የመረጃ ትንተና መሰረታዊያን", subtitle: "Udacity" },

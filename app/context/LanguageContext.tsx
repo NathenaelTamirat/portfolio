@@ -88,6 +88,19 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
     }
   }, []);
 
+  // A ?lang= deep link only exists on the first page; remember it so the choice
+  // survives navigation to other routes.
+  useEffect(() => {
+    try {
+      const urlLang = new URLSearchParams(window.location.search).get("lang");
+      if (urlLang && urlLang in translations) {
+        localStorage.setItem(STORAGE_KEY, urlLang);
+      }
+    } catch {
+      // ignore
+    }
+  }, []);
+
   // Sync document html lang on initial client mount
   useEffect(() => {
     if (language) {

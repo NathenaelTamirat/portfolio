@@ -38,7 +38,7 @@ const nextConfig: NextConfig = {
       ],
     },
     {
-      source: "/(Nathenael.jpeg|logo.png|logo.jpeg|companies/.*|events/.*|certificates/.*)",
+      source: "/(Nathenael.jpeg|logo.png|logo.jpeg|companies/.*|events/.*|certificates/.*|projects/.*\\.jpg)",
       headers: [
         {
           key: "Cache-Control",

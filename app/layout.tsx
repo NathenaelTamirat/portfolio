@@ -326,6 +326,13 @@ const structuredDataGraph = {
       hasCredential: [
         {
           "@type": "EducationalOccupationalCredential",
+          name: "GDG on Campus Core Team 2025–2026 — Certificate of Participation",
+          credentialCategory: "certificate",
+          url: `${baseUrl}/certificates/gdg-on-campus-bits.jpeg`,
+          recognizedBy: { "@type": "Organization", name: "Google Developer Group on Campus — BITS College" },
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
           name: "Android Developer Fundamentals",
           credentialCategory: "certificate",
           url: "https://www.udacity.com/certificate/e/284fd838-0d6e-11f0-b8d4-3bb125f78943",
@@ -502,7 +509,7 @@ const structuredDataGraph = {
             name: translations.en.projects.items[3].title,
             applicationCategory: translations.en.projects.items[3].tag,
             description: translations.en.projects.items[3].description,
-            url: "https://sheba-extentionz.vercel.app",
+            url: `${baseUrl}/projects/sheba-extensionz`,
             author: { "@id": `${baseUrl}/#person` },
           },
         },
@@ -514,7 +521,7 @@ const structuredDataGraph = {
             name: translations.en.projects.items[4].title,
             applicationCategory: translations.en.projects.items[4].tag,
             description: translations.en.projects.items[4].description,
-            url: "https://nahom-dental-clinic.vercel.app/#/",
+            url: `${baseUrl}/projects/nahom-dental-clinic`,
             author: { "@id": `${baseUrl}/#person` },
           },
         },
@@ -526,6 +533,18 @@ const structuredDataGraph = {
             name: translations.en.projects.items[5].title,
             applicationCategory: translations.en.projects.items[5].tag,
             description: translations.en.projects.items[5].description,
+            author: { "@id": `${baseUrl}/#person` },
+          },
+        },
+        {
+          "@type": "ListItem",
+          position: 7,
+          item: {
+            "@type": "SoftwareApplication",
+            name: translations.en.projects.items[6].title,
+            applicationCategory: translations.en.projects.items[6].tag,
+            description: translations.en.projects.items[6].description,
+            url: "https://t.me/bitsexamBankBot",
             author: { "@id": `${baseUrl}/#person` },
           },
         },
@@ -584,7 +603,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         <meta name="google-site-verification" content="rB6BU0_vUxyflGxBNZiPLoCBpwTmbJ9q0-K0r8Jvz40" />
         <script

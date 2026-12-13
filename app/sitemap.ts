@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { LANGUAGES } from "./i18n/languages";
+import { projects } from "./data/projects";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://nathenaeltamirat.dev";
@@ -23,6 +24,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     `${baseUrl}/events/campus-developer-workshop.png`,
     `${baseUrl}/events/cursor-ai-hackathon.jpeg`,
     `${baseUrl}/events/virtual-tech-webinar.jpeg`,
+    `${baseUrl}/certificates/gdg-on-campus-bits.jpeg`,
     `${baseUrl}/certificates/udacity-android.png`,
     `${baseUrl}/certificates/udacity-ai.png`,
     `${baseUrl}/certificates/udacity-data-analyst.png`,
@@ -31,7 +33,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     `${baseUrl}/certificates/alx-professional-foundations.png`,
   ];
 
-  return LANGUAGES.map((lang) => {
+  const home: MetadataRoute.Sitemap = LANGUAGES.map((lang) => {
     const isDefault = lang.code === "en";
     return {
       url: isDefault ? baseUrl : `${baseUrl}/?lang=${lang.code}`,
@@ -44,4 +46,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
       ...(isDefault ? { images: siteImages } : {}),
     };
   });
+
+  const subpages: MetadataRoute.Sitemap = [
+    { url: `${baseUrl}/projects`, lastModified, changeFrequency: "monthly", priority: 0.8 },
+    ...projects.map((project) => ({
+      url: `${baseUrl}/projects/${project.slug}`,
+      lastModified,
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
+      ...(project.image ? { images: [`${baseUrl}${project.image}`] } : {}),
+    })),
+  ];
+
+  return [...home, ...subpages];
 }
