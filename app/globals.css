@@ -83,3 +83,34 @@ body {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+/* Motion: one quiet "rise" used on page load and as content scrolls into view.
+   Skipped for prefers-reduced-motion. Browsers without scroll-driven animations
+   simply show the content in place. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rise {
+    animation: rise 500ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+
+  @supports (animation-timeline: view()) {
+    /* Ends before the element has fully entered, so nothing at the page bottom stays faded */
+    .reveal {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+  }
+}
+
+@media print {
+  .reveal {
+    animation: none;
+  }
+}

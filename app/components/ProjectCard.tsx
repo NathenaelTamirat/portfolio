@@ -15,7 +15,7 @@ export default function ProjectCard({ project, headingLevel: Heading = "h3" }: {
   return (
     <article
       lang={translated ? undefined : "en"}
-      className="group relative flex h-full flex-col justify-between rounded-none border border-zinc-200 dark:border-zinc-800 bg-transparent p-4 sm:p-6 transition-[border-color,box-shadow] duration-200 hover:border-emerald-500/30 hover:shadow-lg focus-within:border-emerald-500/50"
+      className="reveal group relative flex h-full flex-col justify-between rounded-none border border-zinc-200 dark:border-zinc-800 bg-transparent p-4 sm:p-6 transition-[border-color,box-shadow] duration-200 hover:border-emerald-500/30 hover:shadow-lg focus-within:border-emerald-500/50"
     >
       <div className="flex flex-col gap-4">
         <ProjectTags project={project} category={tag} />

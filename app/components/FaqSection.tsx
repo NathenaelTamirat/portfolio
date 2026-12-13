@@ -40,7 +40,7 @@ export default function FaqSection() {
     <section aria-labelledby="faq-heading" className="pt-16">
       <h2 
         id="faq-heading"
-        className="w-fit rounded-none px-4 py-2 text-xl font-semibold bg-transparent border border-zinc-200 dark:border-zinc-800 text-zinc-900 dark:text-white shadow-sm mb-4 scroll-mt-24"
+        className="reveal w-fit rounded-none px-4 py-2 text-xl font-semibold bg-transparent border border-zinc-200 dark:border-zinc-800 text-zinc-900 dark:text-white shadow-sm mb-4 scroll-mt-24"
       >
         {t.faq.sectionTitle}
       </h2>
@@ -57,7 +57,7 @@ export default function FaqSection() {
           return (
             <div
               key={item.question}
-              className="rounded-none border border-zinc-200 dark:border-zinc-800 bg-transparent transition-[border-color,box-shadow] duration-200 hover:border-emerald-500/40 hover:shadow-sm"
+              className="reveal rounded-none border border-zinc-200 dark:border-zinc-800 bg-transparent transition-[border-color,box-shadow] duration-200 hover:border-emerald-500/40 hover:shadow-sm"
             >
               <h3>
                 <button
@@ -87,7 +87,7 @@ export default function FaqSection() {
                   id={answerId}
                   role="region"
                   aria-labelledby={questionId}
-                  className="px-4 sm:px-5 pb-5 text-xs sm:text-sm leading-relaxed text-zinc-600 dark:text-zinc-400 border-t border-zinc-100 dark:border-zinc-800/60 pt-3"
+                  className="rise px-4 sm:px-5 pb-5 text-xs sm:text-sm leading-relaxed text-zinc-600 dark:text-zinc-400 border-t border-zinc-100 dark:border-zinc-800/60 pt-3"
                 >
                   <p>{item.answer}</p>
                 </div>

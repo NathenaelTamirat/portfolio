@@ -209,7 +209,7 @@ export default function SkillsSection() {
       {/* Section Header */}
       <h2 
         id="skills-heading"
-        className="w-fit rounded-none px-4 py-2 text-xl font-semibold bg-transparent border border-zinc-200 dark:border-zinc-800 text-zinc-900 dark:text-white shadow-sm mb-4 scroll-mt-24"
+        className="reveal w-fit rounded-none px-4 py-2 text-xl font-semibold bg-transparent border border-zinc-200 dark:border-zinc-800 text-zinc-900 dark:text-white shadow-sm mb-4 scroll-mt-24"
       >
         {t.skills.sectionTitle}
       </h2>
@@ -237,7 +237,7 @@ export default function SkillsSection() {
 
         {/* Spoken Languages */}
         <div 
-          className="group flex flex-col md:flex-row md:items-center gap-3 sm:gap-4 md:gap-6 rounded-none border border-zinc-200 dark:border-zinc-800 bg-transparent p-4 sm:p-5 transition-[border-color,box-shadow] duration-200 hover:border-emerald-500/40 hover:shadow-md"
+          className="reveal group flex flex-col md:flex-row md:items-center gap-3 sm:gap-4 md:gap-6 rounded-none border border-zinc-200 dark:border-zinc-800 bg-transparent p-4 sm:p-5 transition-[border-color,box-shadow] duration-200 hover:border-emerald-500/40 hover:shadow-md"
           aria-labelledby="category-spoken-languages"
         >
           <div className="flex items-center gap-2.5 md:w-56 lg:w-64 shrink-0">
@@ -295,7 +295,7 @@ function SkillRow({ category }: {
 }) {
   return (
     <div 
-      className="group flex flex-col md:flex-row md:items-center gap-3 sm:gap-4 md:gap-6 rounded-none border border-zinc-200 dark:border-zinc-800 bg-transparent p-4 sm:p-5 transition-[border-color,box-shadow] duration-200 hover:border-emerald-500/40 hover:shadow-md"
+      className="reveal group flex flex-col md:flex-row md:items-center gap-3 sm:gap-4 md:gap-6 rounded-none border border-zinc-200 dark:border-zinc-800 bg-transparent p-4 sm:p-5 transition-[border-color,box-shadow] duration-200 hover:border-emerald-500/40 hover:shadow-md"
       aria-labelledby={`category-${category.id}`}
     >
       {/* Category Title & Icon (No numbers) */}

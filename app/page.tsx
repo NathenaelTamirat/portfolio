@@ -116,7 +116,7 @@ export default function Home() {
       <section aria-labelledby="hero-heading" className="border-dashed border-zinc-200 dark:border-white/20 pb-12 mt-4 sm:mt-8 border-b">
         
         {/* Unified Semantic Header Lockup: Emblem + H1 + Availability Badge + Role */}
-        <div className="flex items-center gap-3.5 sm:gap-4 mb-6 sm:mb-8">
+        <div className="rise flex items-center gap-3.5 sm:gap-4 mb-6 sm:mb-8">
           <BrandLogo size={68} priority />
           <div className="flex flex-col gap-1 min-w-0">
             <h1 
@@ -163,7 +163,7 @@ export default function Home() {
           </div>
 
           {/* Details, Bio, and Social Channels */}
-          <div className="lg:col-span-8 flex flex-col justify-center gap-y-6">
+          <div className="rise [animation-delay:100ms] lg:col-span-8 flex flex-col justify-center gap-y-6">
             
             {/* Narrative Bio */}
             <div className="flex flex-col gap-y-4 text-[15px] sm:text-[16.5px] leading-relaxed text-zinc-700 dark:text-zinc-300">
@@ -192,7 +192,7 @@ export default function Home() {
       <section aria-labelledby="experience-heading" className="pt-12">
         <h2 
           id="experience-heading"
-          className="w-fit rounded-none px-4 py-2 text-xl font-semibold bg-transparent border border-zinc-200 dark:border-zinc-800 text-zinc-900 dark:text-white shadow-sm mb-10 scroll-mt-24"
+          className="reveal w-fit rounded-none px-4 py-2 text-xl font-semibold bg-transparent border border-zinc-200 dark:border-zinc-800 text-zinc-900 dark:text-white shadow-sm mb-10 scroll-mt-24"
         >
           {t.experience.sectionTitle}
         </h2>
@@ -232,7 +232,7 @@ export default function Home() {
       <section aria-labelledby="events-heading" className="pt-16 pb-4">
         <h2 
           id="events-heading"
-          className="w-fit rounded-none px-4 py-2 text-xl font-semibold bg-transparent border border-zinc-200 dark:border-zinc-800 text-zinc-900 dark:text-white shadow-sm mb-4 scroll-mt-24"
+          className="reveal w-fit rounded-none px-4 py-2 text-xl font-semibold bg-transparent border border-zinc-200 dark:border-zinc-800 text-zinc-900 dark:text-white shadow-sm mb-4 scroll-mt-24"
         >
           {t.events.sectionTitle}
         </h2>
@@ -250,7 +250,7 @@ export default function Home() {
       <section aria-labelledby="projects-heading" className="pt-16">
         <h2 
           id="projects-heading"
-          className="w-fit rounded-none px-4 py-2 text-xl font-semibold bg-transparent border border-zinc-200 dark:border-zinc-800 text-zinc-900 dark:text-white shadow-sm mb-10 scroll-mt-24"
+          className="reveal w-fit rounded-none px-4 py-2 text-xl font-semibold bg-transparent border border-zinc-200 dark:border-zinc-800 text-zinc-900 dark:text-white shadow-sm mb-10 scroll-mt-24"
         >
           {t.projects.sectionTitle}
         </h2>
@@ -281,14 +281,14 @@ export default function Home() {
       <section aria-labelledby="awards-heading" className="pt-16">
         <h2 
           id="awards-heading"
-          className="w-fit rounded-none px-4 py-2 text-xl font-semibold bg-transparent border border-zinc-200 dark:border-zinc-800 text-zinc-900 dark:text-white shadow-sm mb-4 scroll-mt-24"
+          className="reveal w-fit rounded-none px-4 py-2 text-xl font-semibold bg-transparent border border-zinc-200 dark:border-zinc-800 text-zinc-900 dark:text-white shadow-sm mb-4 scroll-mt-24"
         >
           {t.certificates.sectionTitle}
         </h2>
         <p className="mb-8 text-sm text-zinc-600 dark:text-zinc-400">
           {t.certificates.sectionSubtitle}
         </p>
-        <div className="flex justify-center w-full">
+        <div className="reveal flex justify-center w-full">
           <CertificateDock />
         </div>
       </section>
@@ -300,11 +300,11 @@ export default function Home() {
       <section aria-labelledby="connect-heading" className="pt-16">
         <h2 
           id="connect-heading"
-          className="w-fit rounded-none px-4 py-2 text-xl font-semibold bg-transparent border border-zinc-200 dark:border-zinc-800 text-zinc-900 dark:text-white shadow-sm mb-6 scroll-mt-24"
+          className="reveal w-fit rounded-none px-4 py-2 text-xl font-semibold bg-transparent border border-zinc-200 dark:border-zinc-800 text-zinc-900 dark:text-white shadow-sm mb-6 scroll-mt-24"
         >
           {t.connect.sectionTitle}
         </h2>
-        <div className="rounded-none border border-zinc-200 dark:border-zinc-800 bg-transparent p-5 sm:p-8">
+        <div className="reveal rounded-none border border-zinc-200 dark:border-zinc-800 bg-transparent p-5 sm:p-8">
           <div className="flex flex-col gap-4">
             <h3 className="text-xl font-bold text-zinc-900 dark:text-white">
               {t.connect.heading}
@@ -459,7 +459,7 @@ function TimelineItem({
       
       {/* Content Card */}
       <div className={`w-full md:w-1/2 pl-8 sm:pl-12 md:pl-0 ${position === 'left' ? 'md:ml-[48px]' : 'md:mr-[48px]'} mt-0`}>
-        <div className="group flex flex-col justify-between rounded-none border border-zinc-200 dark:border-zinc-800 bg-transparent p-4 sm:p-6 transition-[border-color,box-shadow] duration-200 hover:border-emerald-500/30 hover:shadow-lg">
+        <div className="reveal group flex flex-col justify-between rounded-none border border-zinc-200 dark:border-zinc-800 bg-transparent p-4 sm:p-6 transition-[border-color,box-shadow] duration-200 hover:border-emerald-500/30 hover:shadow-lg">
           <div className="flex flex-col gap-y-1">
             <div className="flex items-start gap-4">
               <CompanyLogo src={logoUrl} icon={logoIcon} alt={logoAlt || company} fallback={logoFallback || "CO"} />

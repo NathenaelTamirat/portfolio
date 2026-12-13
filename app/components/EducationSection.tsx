@@ -16,7 +16,7 @@ export default function EducationSection() {
 
   return (
     <section aria-labelledby="education-heading" className="pt-16">
-      <h2 id="education-heading" className={`${headingBoxClass} mb-4 scroll-mt-24`}>{t.education.sectionTitle}</h2>
+      <h2 id="education-heading" className={`reveal ${headingBoxClass} mb-4 scroll-mt-24`}>{t.education.sectionTitle}</h2>
       <p className="text-sm text-zinc-600 dark:text-zinc-400">{t.education.sectionSubtitle}</p>
       <div className="pl-10 pt-3" aria-hidden="true">
         <div className="h-7 border-l border-dashed border-zinc-900 dark:border-zinc-600" />
@@ -26,7 +26,7 @@ export default function EducationSection() {
         {t.education.items.map((item, idx) => {
           const school = schools[idx];
           return (
-            <li key={school.name}>
+            <li key={school.name} className="reveal">
               <div className="w-fit rounded-full border border-zinc-300 dark:border-zinc-600 px-3 py-1 text-xs font-semibold tabular-nums text-zinc-900 dark:text-white">
                 {item.period}
               </div>

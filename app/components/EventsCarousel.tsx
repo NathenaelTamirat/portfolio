@@ -79,7 +79,7 @@ export default function EventsCarousel({ eventMetadata }: { eventMetadata: Event
   return (
     <div
       ref={containerRef}
-      className="relative w-full"
+      className="reveal relative w-full"
       role="region"
       aria-roledescription="carousel"
       aria-label={t.events.sectionTitle}
